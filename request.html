@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Commission | Tropical Modifications</title>
+  <meta name="description" content="Send a commission request for custom EUP, patches or liveries.">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta property="og:title" content="Tropical Modifications">
+  <meta property="og:description" content="Custom EUP, patches & liveries for FiveM servers, built to order.">
+  <meta property="og:image" content="assets/img/logo.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="request">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="container">
+        <div class="status-pill reveal" data-status></div>
+        <h1 class="reveal d1">Request a <span class="grad-text">commission.</span></h1>
+        <p class="lede reveal d2">Tell us about your project. We'll reach out on Discord with questions, a quote and a timeline. Requests are free and there's no commitment.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:30px">
+      <div class="container form-wrap">
+        <form class="form-card reveal" id="request-form" novalidate>
+          <div class="notice" id="form-notice" hidden role="status" aria-live="polite"></div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Your name <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-discord">Discord username <span class="req">*</span></label>
+              <input id="f-discord" name="discord" type="text" maxlength="40" placeholder="e.g. tropicalfan" required>
+            </div>
+            <div class="field">
+              <label for="f-server">Server / community</label>
+              <input id="f-server" name="server" type="text" maxlength="100" placeholder="e.g. Project Tropics RP">
+            </div>
+            <div class="field">
+              <label for="f-service">Service <span class="req">*</span></label>
+              <select id="f-service" name="service" required>
+                <option value="">Choose a service…</option>
+                <option value="eup">EUP uniforms</option>
+                <option value="patches">Patches &amp; badges</option>
+                <option value="liveries">Vehicle liveries</option>
+                <option value="decals">Emblems &amp; decals</option>
+                <option value="clothing">Clothing pack</option>
+                <option value="fixes">Fixes &amp; optimization</option>
+                <option value="bundle">Server bundle / multiple</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-dept">Department / agency</label>
+              <input id="f-dept" name="department" type="text" maxlength="100" placeholder="e.g. LSPD, BCSO, SAHP">
+            </div>
+            <div class="field">
+              <label for="f-qty">Quantity / scope</label>
+              <input id="f-qty" name="quantity" type="text" maxlength="100" placeholder="e.g. 3 patches, 5 vehicles">
+            </div>
+            <div class="field">
+              <label for="f-budget">Budget range</label>
+              <select id="f-budget" name="budget">
+                <option value="">Not sure yet</option>
+                <option>Under $25</option>
+                <option>$25 – $50</option>
+                <option>$50 – $100</option>
+                <option>$100 – $250</option>
+                <option>$250+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-deadline">Deadline</label>
+              <input id="f-deadline" name="deadline" type="date">
+            </div>
+            <div class="field full">
+              <label for="f-desc">Project details <span class="req">*</span></label>
+              <textarea id="f-desc" name="description" maxlength="2000" minlength="20" required placeholder="Describe what you want: colors, style, text, rank variants, anything we should know."></textarea>
+              <span class="hint">At least 20 characters. Max 2000.</span>
+            </div>
+            <div class="field full">
+              <label for="f-refs">Reference links</label>
+              <input id="f-refs" name="references" type="text" maxlength="500" placeholder="Imgur, Google Drive or Discord image links">
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="checkbox full field" style="flex-direction:row">
+              <input type="checkbox" name="tos" value="agreed" required>
+              <span>I've read and agree to the <a href="process.html#tos" target="_blank">terms of service</a>.</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <p class="form-note">We usually reply within 24–48 hours.</p>
+            <button class="btn btn-primary" type="submit"><span>Send request</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+
+        <aside>
+          <div class="side-card reveal d1">
+            <h4>What happens next</h4>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>We review your request and reach out on Discord.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>You get a written quote and timeline.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Accept and pay the deposit to lock your slot.</li>
+            </ul>
+          </div>
+          <div class="side-card reveal d2">
+            <h4>Prefer Discord?</h4>
+            <p>Open a ticket in our server and we'll take it from there.</p>
+            <a class="btn btn-ghost btn-sm" data-discord href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.7 3a19.6 19.6 0 0 0-4.9 1.5C.7 9.1-.2 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.7-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>Open a ticket</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
