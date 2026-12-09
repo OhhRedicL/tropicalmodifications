@@ -1,0 +1,256 @@
+/* =========================================================
+   TROPICAL MODIFICATIONS — SHARED SCRIPT
+   Builds the header + footer, applies config.js values,
+   and handles nav, reveals and the request form.
+   ========================================================= */
+(function () {
+  "use strict";
+  var C = window.TM_CONFIG || {};
+  document.documentElement.classList.add("js");
+
+  var ICONS = {
+    discord: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.7 3a19.6 19.6 0 0 0-4.9 1.5C.7 9.1-.2 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.7-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+  window.TM_ICONS = ICONS;
+
+  var NAV = [
+    { href: "index.html", label: "Home", page: "home" },
+    { href: "services.html", label: "Services", page: "services" },
+    { href: "portfolio.html", label: "Portfolio", page: "portfolio" },
+    { href: "process.html", label: "Process & TOS", page: "process" },
+    { href: "request.html", label: "Request", page: "request" }
+  ];
+  if (C.storeUrl) NAV.push({ href: C.storeUrl, label: "Store", page: "store", external: true });
+
+  var page = document.body.getAttribute("data-page");
+  var year = new Date().getFullYear();
+
+  function discordBtn(cls) {
+    if (C.discordInvite) {
+      return '<a class="btn btn-discord ' + (cls || "") + '" href="' + C.discordInvite + '" target="_blank" rel="noopener">' + ICONS.discord + "<span>Discord</span></a>";
+    }
+    return '<span class="btn btn-discord is-soon ' + (cls || "") + '" title="Our Discord is opening soon">' + ICONS.discord + "<span>Soon</span></span>";
+  }
+
+  /* ---------- header ---------- */
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site-header";
+    header.innerHTML =
+      '<nav class="nav" aria-label="Main">' +
+        '<a class="brand" href="index.html" aria-label="Tropical Modifications home">' +
+          '<img src="assets/img/logo.svg" alt="" width="34" height="34">' +
+          '<span class="brand-name">Tropical <span>Modifications</span></span>' +
+        "</a>" +
+        '<ul class="nav-links" id="nav-links">' +
+          NAV.map(function (n) {
+            return '<li><a href="' + n.href + '"' +
+              (n.page === page ? ' aria-current="page"' : "") +
+              (n.external ? ' target="_blank" rel="noopener"' : "") +
+              ">" + n.label + "</a></li>";
+          }).join("") +
+        "</ul>" +
+        discordBtn("") +
+        '<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">' + ICONS.menu + "</button>" +
+      "</nav>";
+
+    var toggle = header.querySelector(".nav-toggle");
+    toggle.addEventListener("click", function () {
+      var open = header.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.innerHTML = open ? ICONS.close : ICONS.menu;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("open")) toggle.click();
+    });
+    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 20); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- footer ---------- */
+  var footer = document.getElementById("site-footer");
+  if (footer) {
+    footer.className = "site-footer";
+    footer.innerHTML =
+      '<div class="container">' +
+        '<div class="footer-grid">' +
+          '<div class="footer-about">' +
+            '<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34"><span class="brand-name">Tropical <span>Modifications</span></span></a>' +
+            "<p>Custom EUP, patches, liveries and FiveM-ready assets, built to order for roleplay communities.</p>" +
+            '<a class="partner-badge" href="' + (C.ptrpUrl || "#") + '" target="_blank" rel="noopener"><img src="assets/img/ptrp-logo.png" alt="" width="28" height="28"><span>Official partner of <b>Project Tropics RP</b></span></a>' +
+          "</div>" +
+          "<div><h5>Explore</h5><ul>" +
+            '<li><a href="services.html">Services & pricing</a></li>' +
+            '<li><a href="portfolio.html">Portfolio</a></li>' +
+            '<li><a href="process.html">How it works</a></li>' +
+          "</ul></div>" +
+          "<div><h5>Commissions</h5><ul>" +
+            '<li><a href="request.html">Request a commission</a></li>' +
+            '<li><a href="process.html#tos">Terms of service</a></li>' +
+            '<li><a href="services.html#faq">FAQ</a></li>' +
+          "</ul></div>" +
+          "<div><h5>Community</h5><ul>" +
+            (C.discordInvite ? '<li><a href="' + C.discordInvite + '" target="_blank" rel="noopener">Discord</a></li>' : '<li><a href="request.html">Discord (coming soon)</a></li>') +
+            '<li><a href="' + (C.ptrpUrl || "#") + '" target="_blank" rel="noopener">Project Tropics RP</a></li>' +
+            (C.contactEmail ? '<li><a href="mailto:' + C.contactEmail + '">Email us</a></li>' : "") +
+          "</ul></div>" +
+        "</div>" +
+        '<div class="footer-bottom">' +
+          "<p>&copy; " + year + " Tropical Modifications. All rights reserved.</p>" +
+          "<p>Not affiliated with Rockstar Games, Take-Two or Cfx.re.</p>" +
+        "</div>" +
+      "</div>";
+  }
+
+  /* ---------- config-driven bits ---------- */
+  document.querySelectorAll("[data-discord]").forEach(function (el) {
+    if (C.discordInvite) {
+      el.href = C.discordInvite; el.target = "_blank"; el.rel = "noopener";
+    } else {
+      el.removeAttribute("href");
+      el.classList.add("is-soon");
+      el.setAttribute("aria-disabled", "true");
+      var label = el.querySelector("span");
+      if (label) label.textContent = "Discord opening soon";
+    }
+  });
+
+  document.querySelectorAll("[data-status]").forEach(function (el) {
+    var open = C.commissionsOpen !== false;
+    el.classList.toggle("closed", !open);
+    el.innerHTML = '<span class="status-dot"></span>' + (open ? "Commissions open" : "Commissions currently closed");
+  });
+
+  document.querySelectorAll("[data-price]").forEach(function (el) {
+    var v = (C.pricing || {})[el.getAttribute("data-price")];
+    el.innerHTML = (v === null || v === undefined || v === "")
+      ? "Custom quote"
+      : "<small>From</small>$" + v;
+  });
+
+  document.querySelectorAll("[data-turnaround]").forEach(function (el) {
+    if (C.turnaround) el.textContent = C.turnaround;
+  });
+
+  document.querySelectorAll("[data-ptrp]").forEach(function (el) {
+    if (C.ptrpUrl) el.href = C.ptrpUrl;
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- hero showcase tilt ---------- */
+  var showcase = document.querySelector(".showcase");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (showcase && !reduced && window.matchMedia("(hover: hover)").matches) {
+    var stack = showcase.querySelector(".showcase-stack");
+    showcase.addEventListener("mousemove", function (e) {
+      var r = showcase.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      stack.style.setProperty("--ry", (x * 14 - 4) + "deg");
+      stack.style.setProperty("--rx", (-y * 10 + 2) + "deg");
+    });
+    showcase.addEventListener("mouseleave", function () {
+      stack.style.removeProperty("--ry");
+      stack.style.removeProperty("--rx");
+    });
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl;
+  window.TM_toast = function (msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.setAttribute("role", "status");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  };
+
+  /* ---------- request form ---------- */
+  var form = document.getElementById("request-form");
+  if (form) {
+    var notice = document.getElementById("form-notice");
+    var submit = form.querySelector('button[type="submit"]');
+    var ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg>';
+
+    // Pre-select the service from ?service=eup links on the services page
+    var preset = new URLSearchParams(location.search).get("service");
+    var serviceSel = form.querySelector('[name="service"]');
+    if (preset && serviceSel.querySelector('option[value="' + preset.replace(/[^a-z]/g, "") + '"]')) {
+      serviceSel.value = preset;
+    }
+
+    var showNotice = function (type, html) {
+      notice.className = "notice" + (type ? " " + type : "");
+      notice.innerHTML = ICON_INFO + "<p>" + html + "</p>";
+      notice.hidden = false;
+    };
+
+    var fallback = C.discordInvite
+      ? 'For now, open a ticket in our <a href="' + C.discordInvite + '" target="_blank" rel="noopener">Discord</a>.'
+      : (C.contactEmail ? 'For now, email us at <a href="mailto:' + C.contactEmail + '">' + C.contactEmail + "</a>." : "Our Discord is opening soon. Check back shortly!");
+
+    if (C.commissionsOpen === false) {
+      showNotice("", "Commissions are currently <strong>closed</strong>. Follow our Discord to hear when slots open again.");
+      submit.disabled = true;
+    } else if (!C.formEndpoint) {
+      showNotice("", "Online requests are opening soon. You can fill this out to plan your project. " + fallback);
+      submit.disabled = true;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (!C.formEndpoint) return;
+
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+      if (data.website) return; // honeypot filled: bot
+
+      submit.disabled = true;
+      var label = submit.querySelector("span");
+      var orig = label.textContent;
+      label.textContent = "Sending…";
+
+      fetch(C.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok) throw new Error(body.error || "Request failed (" + res.status + ")");
+        });
+      }).then(function () {
+        form.reset();
+        showNotice("success", "<strong>Request sent!</strong> We'll reach out on Discord within 24–48 hours with questions and a quote.");
+        notice.scrollIntoView({ behavior: "smooth", block: "center" });
+      }).catch(function (err) {
+        showNotice("error", "Something went wrong: " + err.message + ". " + fallback);
+      }).finally(function () {
+        submit.disabled = false;
+        label.textContent = orig;
+      });
+    });
+  }
+})();

@@ -1,0 +1,11 @@
+name = "tropical-modifications-requests"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of sites allowed to submit the form.
+# Add your custom domain here later, e.g. "https://ohhredicl.github.io,https://tropicalmods.com"
+ALLOWED_ORIGIN = "https://ohhredicl.github.io"
+
+# The Discord webhook is a secret. Set it with:
+#   npx wrangler secret put DISCORD_WEBHOOK_URL
