@@ -107,6 +107,75 @@
       "</div>";
   }
 
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- announcement banner ---------- */
+  var A = C.announcement || {};
+  var bannerKey = "tm-banner-closed-" + (A.id || "");
+  var bannerClosed = false;
+  try { bannerClosed = localStorage.getItem(bannerKey) === "1"; } catch (e) {}
+  if (A.enabled && A.text && !bannerClosed) {
+    var banner = document.createElement("div");
+    banner.className = "announce";
+    banner.setAttribute("role", "region");
+    banner.setAttribute("aria-label", "Announcement");
+    banner.innerHTML =
+      '<p><span class="announce-dot"></span>' + esc(A.text) +
+      (A.link ? ' <a href="' + esc(A.link) + '">' + esc(A.linkText || "Learn more") + " &rarr;</a>" : "") + "</p>" +
+      '<button type="button" aria-label="Dismiss announcement">' + ICONS.close + "</button>";
+    document.body.insertBefore(banner, document.body.firstChild);
+    document.body.classList.add("has-announce");
+    banner.querySelector("button").addEventListener("click", function () {
+      banner.remove();
+      document.body.classList.remove("has-announce");
+      try { localStorage.setItem(bannerKey, "1"); } catch (e) {}
+    });
+  }
+
+  /* ---------- mobile sticky CTA ---------- */
+  if (page !== "request") {
+    var bar = document.createElement("div");
+    bar.className = "mobile-cta";
+    bar.innerHTML =
+      '<a class="btn btn-primary" href="request.html"><span>Request a commission</span>' + ICONS.arrow + "</a>" +
+      (C.discordInvite
+        ? '<a class="btn btn-ghost mobile-cta-discord" href="' + esc(C.discordInvite) + '" target="_blank" rel="noopener" aria-label="Join our Discord">' + ICONS.discord + "</a>"
+        : "");
+    document.body.appendChild(bar);
+    document.body.classList.add("has-mobile-cta");
+    var onScrollCta = function () { bar.classList.toggle("show", window.scrollY > 420); };
+    window.addEventListener("scroll", onScrollCta, { passive: true });
+    onScrollCta();
+  }
+
+  /* ---------- meet the creator ---------- */
+  var creatorEl = document.getElementById("creator");
+  var CR = C.creator || {};
+  if (creatorEl) {
+    if (CR.show === false || !CR.name) {
+      creatorEl.remove();
+    } else {
+      var initials = CR.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+      creatorEl.querySelector("[data-creator]").innerHTML =
+        '<div class="creator-card reveal">' +
+          '<div class="creator-id">' +
+            '<div class="creator-avatar">' + (CR.avatar ? '<img src="' + esc(CR.avatar) + '" alt="' + esc(CR.name) + '" width="96" height="96">' : "<span>" + esc(initials) + "</span>") + "</div>" +
+            "<div><h3>" + esc(CR.name) + "</h3>" +
+            '<p class="creator-meta">' + esc(CR.role || "") + (CR.handle ? ' · <span>' + esc(CR.handle) + "</span>" : "") + "</p></div>" +
+          "</div>" +
+          '<p class="creator-bio">' + esc(CR.bio || "") + "</p>" +
+          ((CR.specialties || []).length ? '<div class="tags">' + CR.specialties.map(function (s) { return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</div>" : "") +
+        "</div>" +
+        ((CR.stats || []).length ? '<div class="creator-stats">' + CR.stats.map(function (s, i) {
+          return '<div class="tile reveal' + (i ? " d" + Math.min(i, 3) : "") + '"><div class="big-stat grad-text">' + esc(s.value) + "</div><p>" + esc(s.label) + "</p></div>";
+        }).join("") + "</div>" : "");
+    }
+  }
+
   /* ---------- config-driven bits ---------- */
   document.querySelectorAll("[data-discord]").forEach(function (el) {
     if (C.discordInvite) {
@@ -292,6 +361,12 @@
     var serviceSel = form.querySelector('[name="service"]');
     if (preset && serviceSel.querySelector('option[value="' + preset.replace(/[^a-z]/g, "") + '"]')) {
       serviceSel.value = preset;
+    }
+    // "Request something similar" from a portfolio piece
+    var similar = new URLSearchParams(location.search).get("ref");
+    if (similar) {
+      var desc = form.querySelector('[name="description"]');
+      if (desc && !desc.value) desc.value = "Similar to \"" + similar.slice(0, 120) + "\" from your portfolio. ";
     }
 
     var showNotice = function (type, html) {

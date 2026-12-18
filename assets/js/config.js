@@ -46,5 +46,31 @@ window.TM_CONFIG = {
   },
 
   // Typical turnaround shown on the services page
-  turnaround: "Most projects deliver in 3–10 days depending on size and queue."
+  turnaround: "Most projects deliver in 3–10 days depending on size and queue.",
+
+  // Dismissible banner across the top of every page.
+  // Change "id" for a new announcement so it shows again for people who closed the old one.
+  announcement: {
+    enabled: false,
+    id: "launch-2026",
+    text: "Tropical Modifications is now taking commissions!",
+    linkText: "Request yours",
+    link: "request.html"
+  },
+
+  // "Meet the creator" section on the home page. Set show: false to hide it.
+  // avatar: a square image in assets/img/ (leave "" to show your initials).
+  creator: {
+    show: true,
+    name: "Your Name",
+    handle: "@yourhandle",
+    role: "Founder & lead designer",
+    avatar: "",
+    bio: "Roleplayer and designer in the Project Tropics RP community. I started Tropical Modifications to give servers clean, consistent uniforms and liveries that actually match their departments.",
+    stats: [
+      { value: "2+", label: "Years in FiveM" },
+      { value: "PTRP", label: "Community" }
+    ],
+    specialties: ["EUP uniforms", "Patches & badges", "Liveries", "Texture optimization"]
+  }
 };
