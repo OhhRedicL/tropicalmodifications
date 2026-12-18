@@ -120,11 +120,104 @@
     }
   });
 
+  /* ---------- commission status + live queue ---------- */
+  var Q = C.queue || {};
+  var qTotal = Math.max(0, parseInt(Q.total, 10) || 0);
+  var qFilled = Math.min(qTotal, Math.max(0, parseInt(Q.filled, 10) || 0));
+  var isOpen = C.commissionsOpen !== false;
+  var queueFull = isOpen && qTotal > 0 && qFilled >= qTotal;
+  window.TM_QUEUE_FULL = queueFull;
+
   document.querySelectorAll("[data-status]").forEach(function (el) {
-    var open = C.commissionsOpen !== false;
-    el.classList.toggle("closed", !open);
-    el.innerHTML = '<span class="status-dot"></span>' + (open ? "Commissions open" : "Commissions currently closed");
+    el.classList.toggle("closed", !isOpen || queueFull);
+    var text;
+    if (!isOpen) text = "Commissions currently closed";
+    else if (queueFull) text = "Queue full · join the waitlist";
+    else if (qTotal) text = "Commissions open · " + qFilled + " of " + qTotal + " slots filled";
+    else text = "Commissions open";
+    el.innerHTML = '<span class="status-dot"></span>' + text;
+
+    if (isOpen && qTotal) {
+      var bar = document.createElement("div");
+      bar.className = "queue-bar reveal d1" + (queueFull ? " full" : "");
+      bar.setAttribute("role", "progressbar");
+      bar.setAttribute("aria-label", "Commission queue");
+      bar.setAttribute("aria-valuemin", "0");
+      bar.setAttribute("aria-valuemax", String(qTotal));
+      bar.setAttribute("aria-valuenow", String(qFilled));
+      var html = "";
+      for (var i = 0; i < qTotal; i++) html += '<i class="' + (i < qFilled ? "on" : "") + '"></i>';
+      bar.innerHTML = html;
+      el.insertAdjacentElement("afterend", bar);
+    }
   });
+
+  /* ---------- wave dividers ---------- */
+  var WAVE =
+    '<svg viewBox="0 0 1440 90" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="tmWave" x1="0" x2="1" y1="0" y2="0">' +
+        '<stop offset="0" stop-color="#FCBD3D"/><stop offset=".5" stop-color="#F6B057"/><stop offset="1" stop-color="#DE5FB9"/>' +
+      "</linearGradient></defs>" +
+      '<path class="wave-back" d="M0 40 C 180 10 360 12 540 34 S 900 66 1080 40 S 1320 12 1440 28" fill="none" stroke="url(#tmWave)" vector-effect="non-scaling-stroke"/>' +
+      '<path class="wave-mid" d="M0 52 C 200 26 400 30 600 48 S 980 72 1180 48 S 1380 30 1440 40" fill="none" stroke="url(#tmWave)" vector-effect="non-scaling-stroke"/>' +
+      '<path class="wave-line" d="M0 62 C 220 34 420 40 620 58 S 1000 82 1200 58 S 1380 40 1440 50" fill="none" stroke="url(#tmWave)" vector-effect="non-scaling-stroke"/>' +
+    "</svg>";
+  document.querySelectorAll("[data-wave]").forEach(function (el) { el.innerHTML = WAVE; });
+
+  /* ---------- hero showcase slider ---------- */
+  var slides = (C.heroShowcase || []).filter(function (s) { return s && s.image; });
+  var canvas = document.querySelector(".showcase .sc-canvas");
+  if (canvas && slides.length) {
+    var escAttr = function (s) {
+      return String(s || "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    };
+    canvas.classList.add("has-slides");
+    canvas.innerHTML = slides.map(function (s, i) {
+      return '<figure class="sc-slide' + (i === 0 ? " active" : "") + '">' +
+        '<img src="' + escAttr(s.image) + '" alt="' + escAttr(s.title) + '"' + (i ? ' loading="lazy"' : "") + ">" +
+        "</figure>";
+    }).join("");
+    var mainCard = canvas.closest(".sc-main");
+    var label = mainCard.querySelector(".sc-label");
+    var tag = mainCard.querySelector(".sc-tag");
+    var swatches = mainCard.querySelector(".sc-swatches");
+    swatches.innerHTML = slides.length > 1
+      ? '<div class="sc-dots" role="tablist" aria-label="Showcase slides">' + slides.map(function (s, i) {
+          return '<button type="button" role="tab" aria-label="Show ' + escAttr(s.title) + '" aria-selected="' + (i === 0) + '"></button>';
+        }).join("") + "</div><span></span>"
+      : "<span></span>";
+    var caption = swatches.querySelector("span");
+    var dots = swatches.querySelectorAll(".sc-dots button");
+    var figs = canvas.querySelectorAll(".sc-slide");
+    var cur = 0;
+    var show = function (n) {
+      cur = (n + slides.length) % slides.length;
+      figs.forEach(function (f, i) { f.classList.toggle("active", i === cur); });
+      dots.forEach(function (d, i) { d.setAttribute("aria-selected", String(i === cur)); });
+      label.textContent = "Recent work · " + (cur + 1) + "/" + slides.length;
+      tag.textContent = slides[cur].tag || "Delivered";
+      caption.textContent = slides[cur].title || "";
+    };
+    show(0);
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); restart(); }); });
+
+    // the showcase is decorative by default; make it readable once it holds real work
+    var showcaseEl = canvas.closest(".showcase");
+    showcaseEl.removeAttribute("aria-hidden");
+    showcaseEl.setAttribute("aria-label", "Recent work");
+
+    var timer = null;
+    var autoplay = slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var restart = function () {
+      clearInterval(timer);
+      if (autoplay) timer = setInterval(function () { show(cur + 1); }, 5000);
+    };
+    showcaseEl.addEventListener("mouseenter", function () { clearInterval(timer); });
+    showcaseEl.addEventListener("mouseleave", restart);
+    restart();
+  }
 
   document.querySelectorAll("[data-price]").forEach(function (el) {
     var v = (C.pricing || {})[el.getAttribute("data-price")];
@@ -211,9 +304,18 @@
       ? 'For now, open a ticket in our <a href="' + C.discordInvite + '" target="_blank" rel="noopener">Discord</a>.'
       : (C.contactEmail ? 'For now, email us at <a href="mailto:' + C.contactEmail + '">' + C.contactEmail + "</a>." : "Our Discord is opening soon. Check back shortly!");
 
+    if (queueFull) {
+      submit.querySelector("span").textContent = "Join waitlist";
+      var wl = document.createElement("input");
+      wl.type = "hidden"; wl.name = "waitlist"; wl.value = "yes";
+      form.appendChild(wl);
+    }
+
     if (C.commissionsOpen === false) {
       showNotice("", "Commissions are currently <strong>closed</strong>. Follow our Discord to hear when slots open again.");
       submit.disabled = true;
+    } else if (queueFull && C.formEndpoint) {
+      showNotice("", "All " + qTotal + " slots are currently taken. Send your request anyway and you'll be added to the <strong>waitlist</strong>. We'll reach out as soon as a slot opens.");
     } else if (!C.formEndpoint) {
       showNotice("", "Online requests are opening soon. You can fill this out to plan your project. " + fallback);
       submit.disabled = true;

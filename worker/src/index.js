@@ -95,9 +95,10 @@ export default {
     const field = (name, value, inline = true) =>
       value ? { name, value: value.slice(0, 1024), inline } : null;
 
+    const waitlist = data.waitlist === "yes";
     const embed = {
-      title: "New commission request",
-      color: 0xf6b057,
+      title: waitlist ? "New waitlist request (queue full)" : "New commission request",
+      color: waitlist ? 0xde5fb9 : 0xf6b057,
       fields: [
         field("Name", f.name),
         field("Discord", f.discord),

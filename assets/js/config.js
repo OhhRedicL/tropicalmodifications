@@ -12,6 +12,17 @@ window.TM_CONFIG = {
   // Commission status badge (home page + request page)
   commissionsOpen: true,
 
+  // Live queue shown under the status badge. Update "filled" as you
+  // take on or finish commissions. When filled reaches total, the site
+  // shows "Queue full" and the form becomes a waitlist request.
+  queue: { filled: 0, total: 5 },
+
+  // Hero slideshow of your real work (home page). Leave empty to show
+  // the sample patch card. Example:
+  // { image: "assets/img/portfolio/lspd-class-b.webp", title: "LSPD Class B", tag: "EUP" },
+  heroShowcase: [
+  ],
+
   // URL of the Cloudflare Worker that relays the request form to Discord
   // (see worker/README.md). Leave "" to show "Requests open soon" instead.
   formEndpoint: "",

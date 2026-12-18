@@ -23,6 +23,8 @@ Everything you'll change regularly lives in this one file:
 - `discordInvite`: paste your Discord invite when the server is ready. Until then, Discord buttons say "coming soon".
 - `commissionsOpen`: `true` or `false`. Controls the green/pink status badge and disables the form when closed.
 - `formEndpoint`: the Cloudflare Worker URL that sends form requests to Discord. See [`worker/README.md`](worker/README.md). Until it's set, the form shows "opening soon" and can't be submitted.
+- `queue`: `{ filled, total }`. Shows "Commissions open · 2 of 5 slots filled" with a progress bar on Home and Request. Update `filled` as you take on and finish work. When it reaches `total`, the site shows "Queue full" and the form becomes a waitlist request (marked as a waitlist request in Discord).
+- `heroShowcase`: slides for the Home page hero. Add `{ image, title, tag }` entries (e.g. `{ image: "assets/img/portfolio/lspd-b.webp", title: "LSPD Class B", tag: "EUP" }`) to replace the sample patch card with a rotating slideshow of your real work. Images about 1200×900 look best.
 - `pricing`: starting prices per service (numbers, e.g. `15`). `null` shows "Custom quote".
 - `turnaround`: the delivery-time sentence shown on the services page and FAQ.
 - `storeUrl`: add your Tebex store link later. A "Store" link then appears in the menu.
@@ -55,4 +57,8 @@ Repo **Settings → Pages → Build and deployment**: Source "Deploy from a bran
 
 Colors are shared with Project Tropics RP: `#F6B057` · `#FCBD3D` · `#000000` · `#DE5FB9`, defined as CSS variables at the top of `assets/css/style.css`. Fonts: Barlow Condensed (headings), Chakra Petch (UI), Inter (body).
 
-The logo in `assets/img/logo.svg` is a placeholder patch-and-palm mark. Replace it (and `favicon.svg`) with your final logo when you have one.
+Logo files in `assets/img/`:
+- `logo.svg`: the shield-and-palm mark (menu bar and footer)
+- `favicon.svg`: the "TM" shield monogram (browser tab)
+- `logo-wordmark.svg`: the mark plus "TROPICAL MODIFICATIONS", for Discord banners and social posts
+- `apple-touch-icon.png`: the icon used when someone saves the site to a phone's home screen

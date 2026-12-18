@@ -193,12 +193,12 @@ h4 { font-size: 1.25rem; }
 .page-hero { position: relative; padding: 170px 0 70px; overflow: hidden; }
 .aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .aurora::before, .aurora::after {
-  content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5;
+  content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .6;
 }
 .aurora::before {
   width: 620px; height: 520px; right: -120px; top: -140px;
-  background: radial-gradient(circle at 30% 40%, rgba(222,95,185,.75), transparent 62%),
-              radial-gradient(circle at 70% 60%, rgba(246,176,87,.65), transparent 60%);
+  background: radial-gradient(circle at 30% 40%, rgba(222,95,185,.85), transparent 62%),
+              radial-gradient(circle at 70% 60%, rgba(246,176,87,.7), transparent 60%);
   animation: drift 18s ease-in-out infinite alternate;
 }
 .aurora::after {
@@ -596,3 +596,29 @@ input:user-invalid, textarea:user-invalid, select:user-invalid { border-color: v
 .is-soon { opacity: .6; cursor: default; }
 .is-soon:hover { transform: none; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--surface-3); color: var(--gold); }
+
+/* ---------------- LIVE QUEUE ---------------- */
+.status-pill + .queue-bar { margin-top: -14px; }
+.queue-bar { display: flex; gap: 5px; width: 220px; max-width: 100%; margin: 0 0 30px; }
+.queue-bar i { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,.09); }
+.queue-bar i.on { background: var(--grad); box-shadow: 0 0 10px rgba(246,176,87,.35); }
+.queue-bar.full i.on { background: var(--pink); box-shadow: 0 0 10px rgba(222,95,185,.4); }
+
+/* ---------------- WAVE DIVIDERS ---------------- */
+.wave { position: relative; height: 90px; margin: -30px 0 -20px; pointer-events: none; overflow: hidden; }
+.wave svg { display: block; width: 100%; height: 100%; }
+.wave .wave-back { stroke-width: 1; opacity: .18; }
+.wave .wave-mid { stroke-width: 1; opacity: .3; }
+.wave .wave-line { stroke-width: 1.6; opacity: .7; }
+.wave svg { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.wave-flip svg { transform: scaleX(-1); }
+@media (max-width: 640px) { .wave { height: 56px; margin: -16px 0 -12px; } }
+
+/* ---------------- HERO SLIDER ---------------- */
+.sc-canvas.has-slides { position: relative; overflow: hidden; background: var(--surface-2); }
+.sc-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s var(--ease); }
+.sc-slide.active { opacity: 1; }
+.sc-slide img { width: 100%; height: 100%; object-fit: cover; }
+.sc-dots { display: flex; gap: 6px; }
+.sc-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.2); cursor: pointer; transition: width .3s var(--ease), background .3s; }
+.sc-dots button[aria-selected="true"] { width: 22px; background: var(--grad); }
