@@ -621,8 +621,9 @@ input:user-invalid, textarea:user-invalid, select:user-invalid { border-color: v
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--surface-3); color: var(--gold); }
 
 /* ---------------- LIVE QUEUE ---------------- */
-.status-pill + .queue-bar { margin-top: -14px; }
-.queue-bar { display: flex; gap: 5px; width: 220px; max-width: 100%; margin: 0 0 30px; }
+.status-wrap { display: inline-flex; flex-direction: column; gap: 10px; margin-bottom: 28px; max-width: 100%; }
+.status-wrap .status-pill { margin-bottom: 0; }
+.queue-bar { display: flex; gap: 5px; width: 100%; margin: 0; }
 .queue-bar i { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,.09); }
 .queue-bar i.on { background: var(--grad); box-shadow: 0 0 10px rgba(246,176,87,.35); }
 .queue-bar.full i.on { background: var(--pink); box-shadow: 0 0 10px rgba(222,95,185,.4); }
