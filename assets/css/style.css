@@ -168,7 +168,7 @@ h4 { font-size: 1.25rem; }
 }
 .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--grad); color: #0a0a0c; box-shadow: 0 8px 30px rgba(246,176,87,.25); }
+.btn-primary { background: var(--grad) border-box; color: #0a0a0c; box-shadow: 0 8px 30px rgba(246,176,87,.25); }
 .btn-primary:hover { color: #0a0a0c; box-shadow: 0 10px 40px rgba(222,95,185,.35); }
 .btn-ghost { background: rgba(255,255,255,.04); color: var(--text); border-color: var(--border-strong); }
 .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.24); }
@@ -419,7 +419,8 @@ a.tile { color: inherit; display: block; }
 }
 .cta h2 { margin-bottom: 14px; }
 .cta p { margin: 0; }
-.cta .btn-row { justify-content: flex-end; }
+.cta .btn-row { flex-direction: column; align-items: stretch; justify-self: end; width: 100%; max-width: 300px; }
+.cta .btn-row .btn { width: 100%; }
 
 /* ---------------- PORTFOLIO ---------------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
@@ -588,7 +589,7 @@ input:user-invalid, textarea:user-invalid, select:user-invalid { border-color: v
   .steps { grid-template-columns: repeat(2, 1fr); }
   .pricing { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
   .cta { grid-template-columns: 1fr; padding: 56px 36px; }
-  .cta .btn-row { justify-content: flex-start; }
+  .cta .btn-row { justify-self: start; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .form-wrap { grid-template-columns: 1fr; }
   .prose-layout { grid-template-columns: 1fr; gap: 24px; }
