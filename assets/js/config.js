@@ -30,7 +30,6 @@ window.TM_CONFIG = {
     eup: null,
     patches: null,
     liveries: null,
-    decals: null,
     clothing: null,
     fixes: null
   },
