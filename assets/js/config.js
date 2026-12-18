@@ -15,7 +15,7 @@ window.TM_CONFIG = {
   // Live queue shown under the status badge. Update "filled" as you
   // take on or finish commissions. When filled reaches total, the site
   // shows "Queue full" and the form becomes a waitlist request.
-  queue: { filled: 0, total: 5 },
+  queue: { filled: 2, total: 5 },
 
   // Hero slideshow of your real work (home page). Leave empty to show
   // the sample patch card. Example:
