@@ -217,7 +217,12 @@
       var html = "";
       for (var i = 0; i < qTotal; i++) html += '<i class="' + (i < qFilled ? "on" : "") + '"></i>';
       bar.innerHTML = html;
-      el.insertAdjacentElement("afterend", bar);
+      // wrap the pill and bar together so the bar matches the pill's width exactly
+      var wrap = document.createElement("div");
+      wrap.className = "status-wrap";
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(el);
+      wrap.appendChild(bar);
     }
   });
 
